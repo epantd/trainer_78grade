@@ -176,7 +176,7 @@ function generateTasks() {
   });
 
   // ===== 4. ТАБЛИЦА + ФОРМУЛЫ (2 круга) — 3 =====
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 1; i++) {
     const l = pickN(WORDS, 2);
     const p = parts2(randInt(150, 400), randInt(60, 180), randInt(150, 400));
     tasks.push({
@@ -194,7 +194,7 @@ function generateTasks() {
   }
 
   // ===== 5. ТАБЛИЦА + ФОРМУЛЫ (3 круга) — 3 =====
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 2; i++) {
     const l = pickN(WORDS, 3);
     const p = parts3({ a: randInt(100, 200), b: randInt(50, 100), c: randInt(50, 100), d: randInt(20, 50), e: randInt(50, 100), f: randInt(100, 200), g: randInt(100, 200) });
     tasks.push({
@@ -214,7 +214,7 @@ function generateTasks() {
   }
 
   // ===== 6. ТАБЛИЦА + ИСКОМОЕ — 4 =====
-  for (let i = 0; i < 2; i++) {
+  for (let i = 0; i < 1; i++) {
     const l = pickN(WORDS, 2);
     const p = parts2(randInt(200, 400), randInt(80, 150), randInt(200, 400));
     tasks.push({
@@ -231,7 +231,7 @@ function generateTasks() {
       explain: 'A&B = b.'
     });
   }
-  for (let i = 0; i < 2; i++) {
+  for (let i = 0; i < 1; i++) {
     const l = pickN(WORDS, 3);
     const p = parts3({ a: randInt(100, 200), b: randInt(50, 100), c: randInt(50, 100), d: randInt(20, 50), e: randInt(50, 100), f: randInt(100, 200), g: randInt(100, 200) });
     tasks.push({
