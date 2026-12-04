@@ -70,6 +70,13 @@ const GRADES = [
         desc: 'Решение задач с различными логическими элементами с помощью кругов Эйлера-Венна.',
         emoji: '⭕',
         path: '8grade/second/logic_element/index.html'
+      },
+      {
+        quarter: 'II четверть',
+        title: 'Логические элементы c меню',
+        desc: 'Решение задач с различными логическими элементами с помощью кругов Эйлера-Венна.',
+        emoji: '⭕',
+        path: '8grade/second/logic_menu/index.html'
       }
     ]
   },
