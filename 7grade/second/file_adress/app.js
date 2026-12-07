@@ -126,9 +126,11 @@ function generateTasks() {
     });
   }
 
-  /* ---------- БЛОК 2: Разложить фрагменты по группам (4) ---------- */
+    /* ---------- БЛОК 2: Разложить фрагменты по группам (4) ---------- */
   for (let i = 0; i < 4; i++) {
     const urls = makeUniqueUrls(3);
+    const fullUrls = urls.map(u => `${u.protocol}://${u.server}/${u.file}`);
+
     const fragments = shuffle([
       { text: urls[0].protocol, category: 'protocol' },
       { text: urls[1].protocol, category: 'protocol' },
@@ -146,6 +148,7 @@ function generateTasks() {
       instruction:
         'Даны фрагменты адресов файлов. Распределите каждый фрагмент по группам: ' +
         '«Протокол», «Сервер» или «Файл».',
+      urls: fullUrls,          // <-- покажем их ученику сверху
       fragments,
       categories: [
         { key: 'protocol', label: 'Протокол' },
@@ -158,7 +161,6 @@ function generateTasks() {
         'Файл — имя с расширением (например, slon.txt).'
     });
   }
-
   /* ---------- БЛОК 3: Разделители (2) ---------- */
   // Вопрос 1: чем отделяется протокол от сервера → ://
   {
@@ -374,9 +376,40 @@ function renderChoice(q) {
 function renderCategorize(q) {
   el.instruction.textContent = q.instruction;
 
+  // Сверху показываем полные адреса файлов — на них ученик опирается при выборе
+  if (q.urls && q.urls.length) {
+    const urlsBlock = document.createElement('div');
+    urlsBlock.className = 'urls-reference';
+    urlsBlock.style.cssText =
+      'margin: 8px 0 14px; padding: 10px 14px; ' +
+      'border: 2px dashed #7aa7d8; border-radius: 10px; background: #f2f7ff;';
+
+    const urlsTitle = document.createElement('div');
+    urlsTitle.textContent = 'Полные адреса файлов:';
+    urlsTitle.style.cssText =
+      'font-weight: 600; margin-bottom: 6px; color: #2b4a7a;';
+    urlsBlock.appendChild(urlsTitle);
+
+    const urlsList = document.createElement('ul');
+    urlsList.style.cssText =
+      'margin: 0; padding-left: 20px; font-family: "Consolas", monospace; ' +
+      'font-size: 15px; color: #14324f;';
+    q.urls.forEach(u => {
+      const li = document.createElement('li');
+      li.textContent = u;
+      li.style.marginBottom = '3px';
+      urlsList.appendChild(li);
+    });
+    urlsBlock.appendChild(urlsList);
+
+    el.taskBody.appendChild(urlsBlock);
+  }
+
   const hint = document.createElement('div');
   hint.className = 'drag-hint';
-  hint.textContent = '💡 Для каждого фрагмента нажмите кнопку с подходящей группой.';
+  hint.textContent =
+    '💡 Сверяйтесь с полными адресами выше: для каждого фрагмента нажмите ' +
+    'кнопку с подходящей группой.';
   el.taskBody.appendChild(hint);
 
   const wrap = document.createElement('div');
