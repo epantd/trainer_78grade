@@ -144,7 +144,7 @@ const GRADES = [
         title: 'Обработка и хранение информации',
         desc: 'Хранение и передача текстовых документов, звуковых файлов и изображений.',
         emoji: 'ℹ️',
-        path: 'st_grade/information/index.html'
+        path: 'st_grade/infomation/index.html'
       }
     ]
   }
