@@ -138,6 +138,13 @@ const GRADES = [
         desc: 'Преобразование логических выражений в ДНФ и нахождение неизвестного.',
         emoji: '🔤',
         path: 'st_grade/logic_element/index.html'
+      },
+      {
+        quarter: 'II четверть',
+        title: 'Обработка и хранение информации',
+        desc: 'Хранение и передача текстовых документов, звуковых файлов и изображений.',
+        emoji: 'ℹ️',
+        path: 'st_grade/information/index.html'
       }
     ]
   }
