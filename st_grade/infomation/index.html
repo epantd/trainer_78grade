@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тренажёр: Информационный объём (10 класс)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Шапка -->
+<header class="app-header">
+  <div class="header-content">
+    <div class="logo" onclick="goToMenu()">💾 Информатика 10 класс</div>
+    <div class="header-actions">
+      <button class="btn btn-help" onclick="toggleHelp()">📖 Справка (Формулы)</button>
+      <button class="btn btn-menu" onclick="goToMenu()">🏠 В меню</button>
+    </div>
+  </div>
+</header>
+
+<!-- Модальное окно справки -->
+<div id="helpModal" class="modal-overlay" hidden>
+  <div class="modal-content">
+    <span class="close-btn" onclick="toggleHelp()">&times;</span>
+    <h2>Шпаргалка: Формулы и единицы измерения</h2>
+    
+    <div class="help-grid">
+      <div class="help-card">
+        <h3>Растровое изображение</h3>
+        <p class="formula">I = m · n · i</p>
+        <ul>
+          <li><b>I</b> — объём (в битах)</li>
+          <li><b>m · n</b> — количество пикселей (ширина × высота)</li>
+          <li><b>i</b> — глубина цвета (бит на пиксель)</li>
+          <li><b>N = 2<sup>i</sup></b> — количество цветов в палитре</li>
+        </ul>
+      </div>
+
+      <div class="help-card">
+        <h3>Звуковой файл</h3>
+        <p class="formula">V = Ch · t · i · v</p>
+        <ul>
+          <li><b>V</b> — объём (в битах)</li>
+          <li><b>Ch</b> — количество каналов (моно=1, стерео=2, квадро=4)</li>
+          <li><b>t</b> — время (в секундах)</li>
+          <li><b>i</b> — глубина звука (бит)</li>
+          <li><b>v</b> — частота дискретизации (Гц)</li>
+        </ul>
+      </div>
+
+      <div class="help-card">
+        <h3>Текст</h3>
+        <p class="formula">I = k · i</p>
+        <ul>
+          <li><b>I</b> — объём (в битах)</li>
+          <li><b>k</b> — количество символов</li>
+          <li><b>i</b> — вес одного символа (в битах)</li>
+          <li><b>N = 2<sup>i</sup></b> — размер алфавита</li>
+        </ul>
+      </div>
+
+      <div class="help-card">
+        <h3>Единицы измерения</h3>
+        <ul style="line-height: 1.6;">
+          <li>1 Байт = <b>8 бит</b></li>
+          <li>1 КБ = <b>1024 Байт</b> (2<sup>10</sup>)</li>
+          <li>1 МБ = <b>1024 КБ</b> (2<sup>20</sup>)</li>
+          <li>1 ГБ = <b>1024 МБ</b> (2<sup>30</sup>)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Экран меню -->
+<main id="screen-menu" class="container">
+  <h1 class="page-title">Выберите модуль для тренировки</h1>
+  <p class="page-subtitle">Проходите модули по порядку для плавного погружения в тему.</p>
+  <div id="modulesGrid" class="modules-grid"></div>
+</main>
+
+<!-- Экран квиза -->
+<main id="screen-quiz" class="container" hidden>
+  <div class="quiz-header">
+    <div class="progress-info">
+      <span id="moduleTitle"></span>
+      <span id="taskProgressText"></span>
+    </div>
+    <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+  </div>
+
+  <div class="task-card">
+    <h2 class="task-instruction" id="instruction"></h2>
+    
+    <div id="taskBody" class="task-body"></div>
+
+    <div id="feedback" class="feedback"></div>
+
+    <div class="task-actions">
+      <button id="hintBtn" class="btn btn-hint" onclick="showHint()">💡 Подсказка</button>
+      <div class="action-spacer"></div>
+      <button id="checkBtn" class="btn btn-primary" onclick="checkAnswer()">Проверить</button>
+      <button id="nextBtn" class="btn btn-success" onclick="nextTask()" hidden>Далее →</button>
+    </div>
+  </div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
