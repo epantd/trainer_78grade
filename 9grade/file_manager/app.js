@@ -16,13 +16,13 @@ const nameWords = ['doc', 'img', 'report', 'text', 'data', 'file', 'scan', 'phot
 function createRandomFile() {
   const size = randInt(5, 500); // Размер от 5 до 500 КБ
   const nameBase = pick(nameWords);
-
+  
   // 20% шанс создать файл-обманку
   if (Math.random() < 0.2) {
     const trapType = randInt(1, 4);
     let trapName = '';
     let actualExt = '';
-
+    
     if (trapType === 1) {
       // Обманка: расширение в середине имени (например, report.txt.pdf)
       actualExt = pick(['pdf', 'docx', 'jpg']);
@@ -40,7 +40,7 @@ function createRandomFile() {
       actualExt = 'none';
       trapName = `${nameBase}_txt_${randInt(1,99)}`;
     }
-
+    
     return {
       name: trapName,
       type: 'file',
@@ -61,13 +61,13 @@ function createRandomFile() {
 
 function createRandomFolder(name, depth = 0) {
   const folder = { name, type: 'folder', children: [] };
-
+  
   // В каждой папке создаем 5-15 файлов
   const numFiles = randInt(5, 15);
   for (let i = 0; i < numFiles; i++) {
     folder.children.push(createRandomFile());
   }
-
+  
   // Создаем подпапки
   if (depth < 2) {
     const numSubfolders = randInt(1, 3);
@@ -75,7 +75,7 @@ function createRandomFolder(name, depth = 0) {
       folder.children.push(createRandomFolder(`Том_${i + 1}`, depth + 1));
     }
   }
-
+  
   return folder;
 }
 
@@ -117,46 +117,41 @@ function generateBigFileSystem() {
 }
 
 // Вспомогательная функция для преобразования маски в регулярное выражение
-// Например, *.txt превращается в /^.*\.txt$/i
 function getMaskRegex(mask) {
   if (!mask || mask === '*') return null;
-  // Экранируем спецсимволы регулярки, кроме * и ?
   const escaped = mask.replace(/[.+^${}()|[\]\\]/g, '\\$&');
-  // Заменяем * на .* и ? на .
   const pattern = '^' + escaped.replace(/\*/g, '.*').replace(/\?/g, '.') + '$';
   return new RegExp(pattern, 'i');
 }
 
-// Рекурсивный поиск файлов с поддержкой массива регулярок (для поиска по нескольким расширениям)
+// Рекурсивный поиск файлов
 function searchFilesRecursive(folder, currentPathArr, regexes, sizeFilter) {
   let results = [];
-
+  
   for (const item of folder.children) {
     const newPath = [...currentPathArr, item.name];
-
+    
     if (item.type === 'folder') {
       results = results.concat(searchFilesRecursive(item, newPath, regexes, sizeFilter));
     } else {
       let matchName = true;
       let matchSize = true;
-
-      // Проверка по регулярным выражениям (маскам)
+      
       if (regexes && regexes.length > 0) {
         matchName = regexes.some(regex => regex.test(item.name));
       }
-
-      // Проверка по размеру
+      
       if (sizeFilter) {
         if (sizeFilter.type === '>') matchSize = item.size > sizeFilter.value;
         if (sizeFilter.type === '<') matchSize = item.size < sizeFilter.value;
       }
-
+      
       if (matchName && matchSize) {
         results.push({ ...item, path: currentPathArr.join(' / ') });
       }
     }
   }
-
+  
   return results;
 }
 
@@ -215,7 +210,7 @@ function buildModule1() {
 function buildModule2() {
   const tasks = [];
   const fs = generateBigFileSystem();
-
+  
   const folders = [
     { path: ['Живопись', 'Васнецов'], name: 'Васнецов' },
     { path: ['Проза', 'Куприн'], name: 'Куприн' },
@@ -229,17 +224,16 @@ function buildModule2() {
   for (let i = 0; i < 10; i++) {
     const folder = folders[i % folders.length];
     const folderObj = getFolderByPath(fs, folder.path);
-
+    
     if (i < 5) {
       const ext = exts[i % exts.length];
-      // Формируем правильную маску и регулярку для поиска
       const regex = getMaskRegex(`*.${ext}`);
       const results = searchFilesRecursive(folderObj, folder.path, [regex], null);
-
+      
       tasks.push({
         type: 'fm_task',
         q: `Сколько файлов с расширением .${ext} содержится в папке demo12/${folder.path.join('/')} (включая все подпапки)?`,
-        initialPath: folder.path,
+        initialPath: folder.path, // Оставляем для справки, но старт будет с корня
         search: `*.${ext}`,
         sizeFilter: 'none',
         ans: results.length,
@@ -249,7 +243,7 @@ function buildModule2() {
       const sizeLimit = pick([50, 80, 100, 150]);
       const isGreater = Math.random() > 0.5;
       const results = searchFilesRecursive(folderObj, folder.path, null, { type: isGreater ? '>' : '<', value: sizeLimit });
-
+      
       tasks.push({
         type: 'fm_task',
         q: `Сколько файлов размером ${isGreater ? 'больше' : 'меньше'} ${sizeLimit} КБ содержится в папке demo12/${folder.path.join('/')} (включая все подпапки)?`,
@@ -286,14 +280,14 @@ function buildModule3() {
     if (i < 5) {
       const ext1 = exts[i % exts.length];
       const ext2 = exts[(i + 1) % exts.length];
-
+      
       const regex1 = getMaskRegex(`*.${ext1}`);
       const regex2 = getMaskRegex(`*.${ext2}`);
-
+      
       const res1 = searchFilesRecursive(f1, pair[0].path, [regex1, regex2], null);
       const res2 = searchFilesRecursive(f2, pair[1].path, [regex1, regex2], null);
       const total = res1.length + res2.length;
-
+      
       tasks.push({
         type: 'fm_task',
         q: `Сколько всего файлов с расширениями .${ext1} и .${ext2} содержится в папках ${pair[0].name} и ${pair[1].name} (включая подпапки)?`,
@@ -310,11 +304,11 @@ function buildModule3() {
     } else {
       const sizeLimit = pick([50, 80, 100]);
       const isGreater = Math.random() > 0.5;
-
+      
       const res1 = searchFilesRecursive(f1, pair[0].path, null, { type: isGreater ? '>' : '<', value: sizeLimit });
       const res2 = searchFilesRecursive(f2, pair[1].path, null, { type: isGreater ? '>' : '<', value: sizeLimit });
       const total = res1.length + res2.length;
-
+      
       tasks.push({
         type: 'fm_task',
         q: `Сколько файлов размером ${isGreater ? 'больше' : 'меньше'} ${sizeLimit} КБ содержится в папках ${pair[0].name} и ${pair[1].name} (включая подпапки)?`,
@@ -369,7 +363,7 @@ function renderMenu() {
     const card = document.createElement('div');
     card.className = 'module-card';
     card.onclick = () => startModule(index);
-
+    
     const prog = state.progress[mod.id];
     let statusHtml = prog && prog.done
       ? `<div style="color:var(--green); font-size:13px; font-weight:bold; margin-top:10px;">✅ Пройден: ${prog.correct}/${prog.total}</div>`
@@ -384,12 +378,12 @@ function startModule(index) {
   state.currentModuleIndex = index;
   state.currentTaskIndex = 0;
   state.score = 0;
-
+  
   if (index > 0) {
     state.modules[index] = index === 1 ? buildModule2() : buildModule3();
   }
   state.fileSystem = state.modules[index].fs;
-
+  
   el.menu.hidden = true;
   el.quiz.hidden = false;
   renderTask();
@@ -402,25 +396,25 @@ function currentTask() {
 function renderTask() {
   const task = currentTask();
   const mod = state.modules[state.currentModuleIndex];
-
+  
   state.answered = false;
   state.hintIndex = 0;
 
   el.moduleTitle.textContent = mod.title;
   el.taskProgressText.textContent = `Задание ${state.currentTaskIndex + 1} из ${mod.tasks.length}`;
   el.progressFill.style.width = `${((state.currentTaskIndex) / mod.tasks.length) * 100}%`;
-
+  
   el.instruction.innerHTML = task.q;
   el.taskBody.innerHTML = '';
   el.feedback.className = 'feedback';
   el.feedback.innerHTML = '';
-
+  
   el.checkBtn.hidden = false;
   el.nextBtn.hidden = true;
   el.hintBtn.hidden = false;
   el.hintBtn.textContent = '💡 Подсказка';
   el.hintBtn.disabled = false;
-
+  
   const hintBox = document.createElement('div');
   hintBox.id = 'hintBox';
   hintBox.className = 'hint-box';
@@ -444,10 +438,11 @@ function renderTask() {
     el.taskBody.appendChild(list);
   }
   else if (task.type === 'fm_task') {
-    state.fm.currentPath = [...task.initialPath];
+    // ИСПРАВЛЕНИЕ: Всегда стартуем с корневой папки demo12
+    state.fm.currentPath = []; 
     state.fm.searchQuery = '';
     state.fm.sizeFilter = 'none';
-
+    
     renderFileManager(task, el.taskBody);
 
     const ansBlock = document.createElement('div');
@@ -506,7 +501,7 @@ function renderFileManager(task, container) {
     { name: 'Проза', path: ['Проза'] },
     { name: 'Поэзия', path: ['Поэзия'] }
   ];
-
+  
   shortcuts.forEach(s => {
     const item = document.createElement('div');
     item.className = 'fm-sidebar-item';
@@ -545,11 +540,11 @@ function updateFMList(task) {
   const statusEl = document.getElementById('fmStatusText');
   const sidebarEl = document.getElementById('fmSidebar');
   const pathEl = document.querySelector('.fm-path');
-
+  
   if (!listEl) return;
 
   pathEl.textContent = 'demo12 / ' + state.fm.currentPath.join(' / ');
-
+  
   const shortcuts = [
     { name: 'demo12', path: [] },
     { name: 'Живопись', path: ['Живопись'] },
@@ -563,7 +558,7 @@ function updateFMList(task) {
   const currentFolder = getCurrentFolder();
   const q = state.fm.searchQuery.trim();
   const sizeFilterStr = state.fm.sizeFilter;
-
+  
   let itemsToShow = [];
   let isSearching = (q !== '' && q !== '*') || sizeFilterStr !== 'none';
 
@@ -571,7 +566,7 @@ function updateFMList(task) {
     // Формируем регулярку из маски
     let regex = getMaskRegex(q);
     let regexes = regex ? [regex] : [];
-
+    
     let sizeFilter = null;
     if (sizeFilterStr !== 'none') {
       const type = sizeFilterStr[0];
@@ -596,7 +591,7 @@ function updateFMList(task) {
     itemsToShow.forEach(item => {
       const row = document.createElement('div');
       row.className = 'fm-item';
-
+      
       let icon = '📄';
       if (item.type === 'folder') icon = '📁';
       else if (item.ext === 'txt') icon = '📝';
@@ -607,7 +602,7 @@ function updateFMList(task) {
 
       row.innerHTML = `
         <div class="fm-item-name">
-          <span class="fm-item-icon">${icon}</span>
+          <span class="fm-item-icon">${icon}</span> 
           <div style="display:flex; flex-direction:column;">
             ${item.name}
             ${pathHtml}
@@ -625,7 +620,7 @@ function updateFMList(task) {
           updateFMList(task);
         };
       }
-
+      
       listEl.appendChild(row);
     });
   }
@@ -647,20 +642,20 @@ function fmGoBack() {
 function showHint() {
   const task = currentTask();
   if (!task.hints || state.hintIndex >= task.hints.length) return;
-
+  
   const hintBox = document.getElementById('hintBox');
   if (state.hintIndex === 0) {
     hintBox.innerHTML = '';
     hintBox.classList.add('visible');
   }
-
+  
   const p = document.createElement('div');
   p.style.marginBottom = '8px';
   p.innerHTML = `<b>Шаг ${state.hintIndex + 1}:</b> ${task.hints[state.hintIndex]}`;
   hintBox.appendChild(p);
-
+  
   state.hintIndex++;
-
+  
   if (state.hintIndex >= task.hints.length) {
     el.hintBtn.disabled = true;
     el.hintBtn.textContent = 'Больше подсказок нет';
@@ -721,7 +716,7 @@ function checkAnswer() {
 function nextTask() {
   if (!state.answered) return;
   const mod = state.modules[state.currentModuleIndex];
-
+  
   if (state.currentTaskIndex + 1 < mod.tasks.length) {
     state.currentTaskIndex++;
     renderTask();
