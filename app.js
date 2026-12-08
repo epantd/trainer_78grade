@@ -104,6 +104,13 @@ const GRADES = [
         desc: 'Поиск кратчайшего пути с построением графа по картинке',
         emoji: '📏',
         path: '9grade/base_graphs/index.html'
+      },
+      {
+        quarter: 'IV четверть', // или III, в зависимости от программы
+        title: 'Использование поисковых систем',
+        desc: 'Использование поисковых систем в опе6рационной системе Astra Linux',
+        emoji: '🔎',
+        path: '9grade/file_manager/index.html'
       }
     ]
   },
