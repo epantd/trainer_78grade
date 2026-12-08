@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тренажёр: Файловый менеджер Astra Linux</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-content">
+    <div class="logo" onclick="goToMenu()">🐧 Astra Linux Тренажёр</div>
+    <div class="header-actions">
+      <button class="btn btn-menu" onclick="goToMenu()">🏠 В меню</button>
+    </div>
+  </div>
+</header>
+
+<main id="screen-menu" class="container">
+  <h1 class="page-title">Выберите модуль</h1>
+  <p class="page-subtitle">Отработка навыков поиска файлов в ОС Astra Linux. Каждый раз файлы генерируются заново!</p>
+  <div id="modulesGrid" class="modules-grid"></div>
+</main>
+
+<main id="screen-quiz" class="container" hidden>
+  <div class="quiz-header">
+    <div class="progress-info">
+      <span id="moduleTitle"></span>
+      <span id="taskProgressText"></span>
+    </div>
+    <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+  </div>
+
+  <div class="task-card">
+    <h2 class="task-instruction" id="instruction"></h2>
+    <div id="taskBody" class="task-body"></div>
+    <div id="feedback" class="feedback"></div>
+    <div class="task-actions">
+      <button id="hintBtn" class="btn btn-hint" onclick="showHint()">💡 Подсказка</button>
+      <div class="action-spacer"></div>
+      <button id="checkBtn" class="btn btn-primary" onclick="checkAnswer()">Проверить</button>
+      <button id="nextBtn" class="btn btn-success" onclick="nextTask()" hidden>Далее →</button>
+    </div>
+  </div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
