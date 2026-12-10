@@ -1,0 +1,153 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --primary: #3b82f6;
+  --primary-dark: #2563eb;
+  --green: #10b981;
+  --green-bg: #d1fae5;
+  --red: #ef4444;
+  --red-bg: #fee2e2;
+  --amber: #f59e0b;
+  --amber-bg: #fef3c7;
+  --border: #e2e8f0;
+  --radius: 12px;
+  --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+
+[hidden] { display: none !important; }
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  padding-bottom: 40px;
+}
+
+.app-header { background: var(--surface); box-shadow: 0 1px 3px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 10; }
+.header-content { max-width: 1100px; margin: 0 auto; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; }
+.logo { font-weight: 700; font-size: 18px; color: var(--primary); cursor: pointer; }
+
+.container { max-width: 1100px; margin: 0 auto; padding: 30px 20px; }
+.page-title { font-size: 26px; margin-bottom: 8px; }
+.page-subtitle { color: var(--muted); margin-bottom: 24px; }
+.modules-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.module-card { background: var(--surface); border: 2px solid transparent; border-radius: var(--radius); padding: 20px; cursor: pointer; box-shadow: var(--shadow); transition: all 0.2s; display: flex; flex-direction: column; }
+.module-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+.module-card h3 { font-size: 18px; margin-bottom: 8px; color: var(--primary-dark); }
+.module-card p { font-size: 14px; color: var(--muted); flex: 1; }
+
+.quiz-header { margin-bottom: 20px; }
+.progress-info { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
+.progress-bar { height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--primary); transition: width 0.3s; width: 0; }
+
+.task-card { background: var(--surface); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
+.task-instruction { font-size: 16px; margin-bottom: 20px; font-weight: 500; line-height: 1.5; background: #eff6ff; padding: 16px; border-radius: 8px; border-left: 4px solid var(--primary); }
+.workspace { position: relative; margin-bottom: 24px; }
+.task-actions { display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--border); padding-top: 20px; margin-top: 20px; }
+.action-spacer { flex: 1; }
+.answer-block { display: flex; align-items: center; gap: 10px; }
+.answer-block input { padding: 8px 12px; border: 2px solid var(--border); border-radius: 6px; font-size: 16px; width: 200px; outline: none; }
+.answer-block input:focus { border-color: var(--primary); }
+
+.btn { padding: 8px 16px; border-radius: 8px; border: none; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+.btn-primary { background: var(--primary); color: white; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-success { background: var(--green); color: white; }
+.btn-menu { background: var(--bg); color: var(--muted); border: 1px solid var(--border); }
+.btn-hint { background: var(--amber-bg); color: #b45309; }
+
+.hint-box { background: var(--amber-bg); border-left: 4px solid var(--amber); padding: 12px 16px; border-radius: 4px; margin-bottom: 16px; font-size: 14px; display: none; }
+.hint-box.visible { display: block; }
+
+.feedback { padding: 12px; border-radius: 8px; font-weight: 600; margin-bottom: 16px; display: none; }
+.feedback.success { display: block; background: var(--green-bg); color: #065f46; }
+.feedback.error { display: block; background: var(--red-bg); color: #991b1b; }
+
+/* =========================================
+   ФАЙЛОВЫЙ МЕНЕДЖЕР (Astra Linux Fly)
+   ========================================= */
+.fm-window { background: #2b2b2b; border-radius: 8px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.2); display: flex; flex-direction: column; height: 450px; font-family: 'Ubuntu', sans-serif; color: #e0e0e0; }
+.fm-toolbar { background: #383838; padding: 10px 16px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #444; }
+.fm-nav-btn { background: none; border: none; color: #aaa; font-size: 18px; cursor: pointer; }
+.fm-nav-btn:hover { color: white; }
+.fm-path { background: #222; padding: 6px 12px; border-radius: 4px; font-size: 13px; flex: 1; border: 1px solid #444; }
+.fm-search-box { display: flex; align-items: center; background: #222; border: 1px solid #444; border-radius: 4px; padding: 4px 8px; width: 320px; }
+.fm-search-box span { color: #888; margin-right: 8px; }
+.fm-search-box input[type="text"] { background: transparent; border: none; color: white; outline: none; width: 100%; font-size: 14px; }
+.fm-checkbox-label { display: flex; align-items: center; gap: 4px; font-size: 12px; color: #aaa; cursor: pointer; white-space: nowrap; margin-left: 8px; border-left: 1px solid #444; padding-left: 8px; }
+.fm-checkbox-label input { accent-color: var(--primary); }
+
+.fm-main { display: flex; flex: 1; overflow: hidden; }
+.fm-sidebar { width: 180px; background: #2b2b2b; border-right: 1px solid #444; padding: 10px 0; }
+.fm-sidebar-item { padding: 8px 16px; font-size: 14px; cursor: pointer; display: flex; align-items: center; gap: 8px; color: #ccc; }
+.fm-sidebar-item:hover { background: #383838; color: white; }
+.fm-sidebar-item.active { background: #3b82f6; color: white; }
+
+.fm-content { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+.fm-list-header { display: grid; grid-template-columns: 2fr 1fr; padding: 8px 16px; background: #333; border-bottom: 1px solid #444; font-size: 12px; font-weight: bold; color: #aaa; }
+.fm-list { flex: 1; overflow-y: auto; padding: 8px; }
+.fm-item { display: grid; grid-template-columns: 2fr 1fr; padding: 8px 16px; font-size: 14px; border-radius: 4px; cursor: pointer; align-items: center; }
+.fm-item:hover { background: #383838; }
+.fm-item.selected { background: #3b82f6; color: white; }
+.fm-item-name { display: flex; align-items: center; gap: 8px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.fm-item-path { font-size: 11px; color: #888; margin-left: 24px; }
+.fm-statusbar { background: #222; border-top: 1px solid #444; padding: 6px 16px; font-size: 12px; color: #aaa; display: flex; justify-content: space-between; }
+
+/* =========================================
+   ТЕКСТОВЫЙ РЕДАКТОР (LibreOffice Writer)
+   ========================================= */
+.editor-window { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: #f0f0f0; border-radius: 8px; display: flex; flex-direction: column; box-shadow: 0 15px 35px rgba(0,0,0,0.3); z-index: 100; overflow: hidden; animation: scaleIn 0.15s ease-out; font-family: 'Segoe UI', Tahoma, sans-serif; }
+@keyframes scaleIn { from { transform: scale(0.98); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+.editor-titlebar { background: #383838; color: #eee; padding: 6px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+.editor-title-text { display: flex; align-items: center; gap: 6px; }
+.editor-window-controls { display: flex; gap: 2px; }
+.win-ctrl-btn { background: none; border: none; color: #ccc; width: 28px; height: 24px; cursor: pointer; display: flex; justify-content: center; align-items: center; font-size: 14px; }
+.win-ctrl-btn:hover { background: #555; color: white; }
+.win-ctrl-btn.close:hover { background: #e81123; }
+
+.editor-menubar { background: #f8f8f8; padding: 4px 12px; display: flex; gap: 16px; font-size: 13px; color: #333; border-bottom: 1px solid #ddd; cursor: default; }
+.editor-menubar span:hover { background: #e0e0e0; padding: 0 4px; border-radius: 2px; }
+
+.editor-toolbar { background: #f8f8f8; padding: 4px 8px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #ddd; flex-wrap: wrap; }
+.editor-toolbar.second { background: #f0f0f0; padding: 4px 8px; }
+.toolbar-group { display: flex; gap: 2px; align-items: center; }
+.toolbar-sep { width: 1px; height: 20px; background: #ccc; margin: 0 4px; }
+.tb-btn { background: none; border: 1px solid transparent; border-radius: 3px; padding: 3px 6px; cursor: pointer; font-size: 14px; color: #333; display: flex; align-items: center; justify-content: center; min-width: 28px; height: 28px; }
+.tb-btn:hover { background: #e0e0e0; border-color: #bbb; }
+.tb-btn:active { background: #d0d0d0; }
+.tb-select { background: white; border: 1px solid #ccc; border-radius: 3px; font-size: 13px; padding: 2px; height: 26px; }
+
+.search-btn { background: #e8f0fe; border: 1px solid #a0c0f0; }
+
+.editor-ruler { background: #e8e8e8; height: 24px; display: flex; align-items: flex-end; padding: 0 40px; border-bottom: 1px solid #ccc; font-size: 10px; color: #666; user-select: none; }
+.ruler-mark { flex: 1; border-left: 1px solid #aaa; height: 6px; padding-left: 2px; }
+
+.editor-content { flex: 1; overflow-y: auto; padding: 20px 40px; background: #d1d5db; display: flex; justify-content: center; }
+.editor-page { background: white; width: 100%; max-width: 800px; min-height: 100%; padding: 50px 60px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); color: #000; font-family: 'Times New Roman', Times, serif; font-size: 16px; line-height: 1.6; text-align: justify; }
+
+.highlight { background-color: #fef08a; padding: 0 2px; border-radius: 2px; }
+
+.editor-statusbar { background: #f0f0f0; border-top: 1px solid #ccc; padding: 4px 16px; font-size: 12px; color: #555; display: flex; gap: 20px; }
+
+/* Плавающее окно поиска */
+.find-dialog { position: absolute; top: 120px; right: 40px; width: 320px; background: #f8f8f8; border: 1px solid #999; box-shadow: 0 5px 15px rgba(0,0,0,0.2); border-radius: 4px; z-index: 200; font-family: 'Segoe UI', sans-serif; }
+.find-dialog-title { background: #e0e0e0; padding: 8px 12px; font-size: 13px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ccc; border-radius: 4px 4px 0 0; color: #333; }
+.find-close { background: none; border: none; font-size: 16px; cursor: pointer; color: #555; }
+.find-close:hover { color: #e81123; }
+.find-dialog-tabs { display: flex; border-bottom: 1px solid #ccc; background: #f0f0f0; padding: 4px 8px 0; }
+.find-dialog-tabs span { padding: 4px 12px; font-size: 12px; cursor: pointer; border: 1px solid transparent; border-bottom: none; color: #555; }
+.find-dialog-tabs span.active { background: #f8f8f8; border-color: #ccc; border-radius: 4px 4px 0 0; color: #000; font-weight: bold; }
+.find-dialog-body { padding: 12px; font-size: 13px; color: #333; }
+.find-dialog-body label { display: block; margin-bottom: 4px; font-weight: 600; }
+.find-dialog-body input { width: 100%; padding: 6px; border: 1px solid #999; border-radius: 3px; margin-bottom: 12px; outline: none; }
+.find-dialog-body input:focus { border-color: var(--primary); }
+.find-dialog-actions { display: flex; gap: 8px; justify-content: flex-end; margin-bottom: 8px; }
+.find-dialog-actions .btn { padding: 6px 12px; font-size: 12px; }
+.find-status { font-size: 12px; color: #006600; font-weight: bold; min-height: 16px; }

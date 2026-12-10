@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тренажёр: Поиск информации в ОС Astra Linux</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-content">
+    <div class="logo" onclick="goToMenu()">🐧 Astra Linux: Поиск и Чтение</div>
+    <div class="header-actions">
+      <button class="btn btn-menu" onclick="goToMenu()">🏠 В меню</button>
+    </div>
+  </div>
+</header>
+
+<main id="screen-menu" class="container">
+  <h1 class="page-title">Выберите модуль</h1>
+  <p class="page-subtitle">Отработка навыков поиска информации в ОС Astra Linux (аналог задания 11 ЕГЭ)</p>
+  <div id="modulesGrid" class="modules-grid"></div>
+</main>
+
+<main id="screen-quiz" class="container" hidden>
+  <div class="quiz-header">
+    <div class="progress-info">
+      <span id="moduleTitle"></span>
+      <span id="taskProgressText"></span>
+    </div>
+    <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+  </div>
+
+  <div class="task-card">
+    <h2 class="task-instruction" id="instruction"></h2>
+    
+    <!-- Рабочая область -->
+    <div id="workspace" class="workspace">
+      
+      <!-- Окно файлового менеджера -->
+      <div id="fmWindow" class="fm-window">
+        <div class="fm-toolbar">
+          <button class="fm-nav-btn" onclick="fmGoBack()">←</button>
+          <div class="fm-path" id="fmPath">DEMO-12</div>
+          
+          <div class="fm-search-box">
+            <span>🔍</span>
+            <input type="text" id="fmSearchInput" placeholder="Поиск файлов..." autocomplete="off">
+            <label class="fm-checkbox-label" title="Искать слова внутри текстов">
+              <input type="checkbox" id="fmSearchContent"> В текстах
+            </label>
+          </div>
+        </div>
+        
+        <div class="fm-main">
+          <div class="fm-sidebar" id="fmSidebar"></div>
+          <div class="fm-content">
+            <div class="fm-list-header">
+              <span>Имя файла / Папка</span>
+              <span>Тип</span>
+            </div>
+            <div class="fm-list" id="fmList"></div>
+          </div>
+        </div>
+        
+        <div class="fm-statusbar">
+          <span id="fmStatusText">Элементов: 0</span>
+          <span>DEMO-12.rar (Распакован)</span>
+        </div>
+      </div>
+
+      <!-- Окно текстового редактора LibreOffice -->
+      <div id="editorWindow" class="editor-window" hidden>
+        
+        <!-- Заголовок окна -->
+        <div class="editor-titlebar">
+          <div class="editor-title-text">📄 <span id="editorFileName">Документ.txt</span> — LibreOffice Writer</div>
+          <div class="editor-window-controls">
+            <button class="win-ctrl-btn">—</button>
+            <button class="win-ctrl-btn">□</button>
+            <button class="win-ctrl-btn close" onclick="closeEditor()">✕</button>
+          </div>
+        </div>
+        
+        <!-- Меню -->
+        <div class="editor-menubar">
+          <span>Файл</span><span>Правка</span><span>Вид</span><span>Вставка</span><span>Формат</span><span>Стили</span><span>Таблица</span><span>Сервис</span><span>Окно</span><span>Справка</span>
+        </div>
+
+        <!-- Панель инструментов (Стандартная) -->
+        <div class="editor-toolbar">
+          <div class="toolbar-group">
+            <button class="tb-btn" title="Создать">📄</button>
+            <button class="tb-btn" title="Открыть">📂</button>
+            <button class="tb-btn" title="Сохранить">💾</button>
+            <button class="tb-btn" title="Экспорт в PDF">📑</button>
+            <button class="tb-btn" title="Печать">🖨️</button>
+          </div>
+          <div class="toolbar-sep"></div>
+          <div class="toolbar-group">
+            <button class="tb-btn" title="Вырезать">✂️</button>
+            <button class="tb-btn" title="Копировать">📋</button>
+            <button class="tb-btn" title="Вставить">📋</button>
+            <button class="tb-btn" title="Копировать формат">🖌️</button>
+          </div>
+          <div class="toolbar-sep"></div>
+          <div class="toolbar-group">
+            <button class="tb-btn" title="Отменить">↩️</button>
+            <button class="tb-btn" title="Повторить">↪️</button>
+          </div>
+          <div class="toolbar-sep"></div>
+          <div class="toolbar-group">
+            <!-- ЭТА КНОПКА НУЖНА ДЛЯ ПОИСКА -->
+            <button class="tb-btn search-btn" onclick="toggleFindDialog()" title="Найти и заменить (Ctrl+F)">🔍</button>
+            <button class="tb-btn" title="Орфография">📝</button>
+          </div>
+        </div>
+
+        <!-- Панель инструментов (Форматирование) -->
+        <div class="editor-toolbar second">
+          <div class="toolbar-group">
+            <select class="tb-select" title="Стиль"><option>Обычный текст</option></select>
+            <select class="tb-select" title="Шрифт"><option>Liberation Serif</option></select>
+            <select class="tb-select" title="Размер"><option>12</option><option>14</option></select>
+          </div>
+          <div class="toolbar-sep"></div>
+          <div class="toolbar-group">
+            <button class="tb-btn" title="Жирный"><b>Ж</b></button>
+            <button class="tb-btn" title="Курсив"><i>К</i></button>
+            <button class="tb-btn" title="Подчеркнутый"><u>Ч</u></button>
+            <button class="tb-btn" title="Заливка">🖍️</button>
+            <button class="tb-btn" title="Цвет шрифта">A</button>
+          </div>
+          <div class="toolbar-sep"></div>
+          <div class="toolbar-group">
+            <button class="tb-btn" title="По левому краю">⬅️</button>
+            <button class="tb-btn" title="По центру">↔️</button>
+            <button class="tb-btn" title="По правому краю">➡️</button>
+            <button class="tb-btn" title="По ширине">↕️</button>
+          </div>
+          <div class="toolbar-sep"></div>
+          <div class="toolbar-group">
+            <button class="tb-btn" title="Маркированный список">•</button>
+            <button class="tb-btn" title="Нумерованный список">1.</button>
+            <button class="tb-btn" title="Вставить таблицу">▦</button>
+            <button class="tb-btn" title="Вставить изображение">🖼️</button>
+          </div>
+        </div>
+
+        <!-- Линейка -->
+        <div class="editor-ruler">
+          <div class="ruler-mark">0</div>
+          <div class="ruler-mark">1</div>
+          <div class="ruler-mark">2</div>
+          <div class="ruler-mark">3</div>
+          <div class="ruler-mark">4</div>
+          <div class="ruler-mark">5</div>
+          <div class="ruler-mark">6</div>
+          <div class="ruler-mark">7</div>
+          <div class="ruler-mark">8</div>
+          <div class="ruler-mark">9</div>
+          <div class="ruler-mark">10</div>
+          <div class="ruler-mark">11</div>
+          <div class="ruler-mark">12</div>
+          <div class="ruler-mark">13</div>
+          <div class="ruler-mark">14</div>
+          <div class="ruler-mark">15</div>
+        </div>
+
+        <!-- Рабочая область с текстом -->
+        <div class="editor-content" id="editorContent">
+          <!-- Текст документа -->
+        </div>
+
+        <!-- Статус-бар -->
+        <div class="editor-statusbar">
+          <span>Страница 1 из 1</span>
+          <span>Слов: ~1500</span>
+          <span>Русский</span>
+          <span style="margin-left: auto;">100%</span>
+        </div>
+
+        <!-- Плавающее окно "Найти и заменить" -->
+        <div class="find-dialog" id="findDialog" hidden>
+          <div class="find-dialog-title">
+            Найти и заменить
+            <button class="find-close" onclick="toggleFindDialog()">✕</button>
+          </div>
+          <div class="find-dialog-tabs">
+            <span class="active">Найти</span>
+            <span>Замена</span>
+          </div>
+          <div class="find-dialog-body">
+            <label>Найти:</label>
+            <input type="text" id="findInput" placeholder="Введите текст...">
+            <div class="find-dialog-actions">
+              <button class="btn btn-primary" onclick="executeFind()">Найти далее</button>
+              <button class="btn btn-menu" onclick="executeFindAll()">Найти все</button>
+            </div>
+            <div class="find-status" id="findStatus"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div id="feedback" class="feedback"></div>
+
+    <div class="task-actions">
+      <button id="hintBtn" class="btn btn-hint" onclick="showHint()">💡 Подсказка</button>
+      <div class="action-spacer"></div>
+      <div id="answerBlock" class="answer-block" hidden>
+        <label>Ответ:</label>
+        <input type="text" id="answerInput" placeholder="Введите слово..." autocomplete="off">
+        <button class="btn btn-primary" onclick="checkAnswer()">Проверить</button>
+      </div>
+      <button id="nextBtn" class="btn btn-success" onclick="nextTask()" hidden>Далее →</button>
+    </div>
+  </div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
