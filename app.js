@@ -190,6 +190,14 @@ const GRADES = [
         emoji: '🔎',
         path: '9grade/file_manager/index.html',
         tasks: { oge: [12] }
+      },
+      {
+        quarter: 'IV четверть',
+        title: 'Использование поиска текстового редактора',
+        desc: 'Использование поисковых систем в операционной системе Astra Linux и текстовых редакторах.',
+        emoji: '🕵️',
+        path: '9grade/file_search/index.html',
+        tasks: { oge: [11] }
       }
     ]
   },
