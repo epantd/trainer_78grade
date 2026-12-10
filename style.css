@@ -23,6 +23,8 @@ body {
   padding: 40px 16px 60px;
 }
 
+body.modal-open { overflow: hidden; }
+
 .app { max-width: 860px; margin: 0 auto; }
 
 .app-header { text-align: center; margin-bottom: 32px; }
@@ -101,36 +103,62 @@ body {
 }
 
 .topic-card {
+  position: relative;
   display: block;
-  text-decoration: none;
-  color: inherit;
   background: var(--card-bg);
   border: 2px solid transparent;
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   padding: 20px;
+  cursor: pointer;
   transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
   animation: fadeIn .3s ease;
 }
 
 .topic-card:hover,
-.topic-card:focus-visible {
+.topic-card:focus-within {
   transform: translateY(-3px);
   border-color: var(--accent);
   box-shadow: 0 14px 34px rgba(30, 41, 59, .13);
-  outline: none;
 }
 
 .topic-card.disabled {
   opacity: .55;
-  cursor: not-allowed;
+  cursor: default;
   box-shadow: none;
 }
-.topic-card.disabled:hover { transform: none; border-color: transparent; }
+.topic-card.disabled:hover {
+  transform: none;
+  border-color: transparent;
+  box-shadow: none;
+}
 
 .topic-emoji { font-size: 30px; line-height: 1; }
 
-.topic-card h3 { margin: 12px 0 6px; font-size: 17px; letter-spacing: -.01em; }
+.topic-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 6px;
+  font-size: 17px;
+  letter-spacing: -.01em;
+}
+
+/* Растянутая ссылка на весь блок карточки */
+.topic-link {
+  color: inherit;
+  text-decoration: none;
+}
+.topic-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+.topic-link:focus-visible { outline: none; }
+.topic-link--disabled::after { display: none; }
+
 .topic-card p  { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
 
 .topic-open {
@@ -140,6 +168,36 @@ body {
   font-weight: 700;
   color: var(--accent-dark);
 }
+
+/* ---------- Пометки ВПР / ОГЭ ---------- */
+.topic-tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  position: relative;
+  z-index: 2;            /* Выше растянутой ссылки, чтобы клик попадал в тег */
+}
+
+.tag {
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: #eef2f9;
+  color: var(--muted);
+  cursor: pointer;
+  transition: transform .12s ease, filter .12s ease;
+}
+.tag:hover { transform: translateY(-1px); filter: brightness(.95); }
+.tag:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.tag--vpr7 { background: #dbeafe; color: #1d4ed8; border-color: #bfdbfe; }
+.tag--vpr8 { background: #cffafe; color: #0e7490; border-color: #a5f3fc; }
+.tag--oge  { background: #fef3c7; color: #b45309; border-color: #fde68a; }
 
 /* ---------- Кнопки ---------- */
 .actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
@@ -160,10 +218,148 @@ body {
 .btn-outline { background: #fff; color: var(--accent-dark); border-color: #c7d5f0; }
 .btn-outline:hover { background: #f5f8ff; }
 
+/* ---------- Модалка заданий ---------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, .45);
+  backdrop-filter: blur(2px);
+  animation: fadeIn .2s ease;
+}
+
+.modal-window {
+  position: relative;
+  width: min(680px, 100%);
+  max-height: calc(100vh - 40px);
+  overflow: auto;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: 0 30px 60px rgba(15, 23, 42, .3);
+  padding: 28px 28px 24px;
+  animation: modalIn .22s ease;
+}
+
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border: none;
+  background: transparent;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--muted);
+  cursor: pointer;
+  border-radius: 8px;
+}
+.modal-close:hover { background: #f1f5fd; color: var(--text); }
+
+.modal-title { margin: 0 0 6px; font-size: 21px; }
+.modal-sub   { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+
+/* Список заданий */
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.task-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  text-decoration: none;
+  transition: all .15s ease;
+}
+
+.task-num {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--muted);
+  min-width: 24px;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.task-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-grow: 1;
+}
+
+.task-official {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+/* Доступные задания (ссылки) */
+.task-row--available {
+  background: #f8fbff;
+  border-color: #d0e1fd;
+  cursor: pointer;
+}
+.task-row--available:hover,
+.task-row--available:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 4px 12px rgba(79, 110, 247, 0.15);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.task-row--available .task-num {
+  color: var(--accent-dark);
+}
+
+.task-trainer {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* Недоступные задания (серые) */
+.task-row--disabled {
+  background: #fafafa;
+  border-color: #f1f5f9;
+  cursor: default;
+}
+.task-row--disabled .task-official {
+  color: #94a3b8;
+}
+
+.task-arrow {
+  font-size: 18px;
+  color: var(--accent);
+  font-weight: bold;
+  align-self: center;
+  margin-left: 10px;
+}
+
 /* ---------- Анимация ---------- */
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(8px); }
   to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(12px) scale(.98); }
+  to   { opacity: 1; transform: none; }
 }
 
 /* ---------- Мобильные ---------- */
@@ -171,4 +367,8 @@ body {
   .grade-card { padding: 18px; gap: 14px; }
   .grade-num { font-size: 38px; min-width: 50px; }
   .btn { padding: 11px 20px; font-size: 15px; }
+  .modal-window { padding: 22px 16px 16px; }
+  .task-row { padding: 12px 12px; gap: 10px; }
+  .task-official { font-size: 14px; }
+  .task-trainer { font-size: 12px; }
 }
