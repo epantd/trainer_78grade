@@ -28,6 +28,18 @@
     </section>
   </main>
 </div>
+
+<!-- МОДАЛКА: НОМЕРА ЗАДАНИЙ ПО СИСТЕМЕ -->
+<div class="modal" id="taskModal" hidden>
+  <div class="modal-overlay" data-close></div>
+  <div class="modal-window" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button type="button" class="modal-close" data-close aria-label="Закрыть">&times;</button>
+    <h2 class="modal-title" id="modalTitle"></h2>
+    <p class="modal-sub" id="modalSub"></p>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
 <script src="app.js"></script>
 </body>
 </html>
