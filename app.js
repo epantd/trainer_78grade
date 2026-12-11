@@ -152,6 +152,13 @@ const GRADES = [
         desc: 'Решение задач с различными логическими элементами с помощью кругов Эйлера-Венна.',
         emoji: '⭕',
         path: '8grade/second/logic-menu/index.html'
+      },
+      {
+        quarter: 'III четверть',
+        title: 'Следование и ветвление',
+        desc: 'Алгоритмические конструкции следования и ветвления. Составление блок-схем.',
+        emoji: '🧩',
+        path: '8grade/third/sequence_branching/index.html'
       }
     ]
   },
