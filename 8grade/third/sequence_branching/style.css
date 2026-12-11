@@ -1,0 +1,536 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --primary: #3b82f6;
+  --primary-dark: #2563eb;
+  --green: #10b981;
+  --green-bg: #d1fae5;
+  --red: #ef4444;
+  --red-bg: #fee2e2;
+  --amber: #f59e0b;
+  --amber-bg: #fef3c7;
+  --border: #e2e8f0;
+  --radius: 12px;
+  --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+
+[hidden] { display: none !important; }
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  padding-bottom: 40px;
+}
+
+.app-header {
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  padding: 16px 20px;
+  text-align: center;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--primary-dark);
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+.quiz-header { margin-bottom: 20px; }
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.progress-bar {
+  height: 8px;
+  background: var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--primary);
+  transition: width 0.3s;
+  width: 0;
+}
+
+.task-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 30px;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+}
+
+.task-instruction {
+  font-size: 18px;
+  margin-bottom: 24px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.task-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+  margin-top: 24px;
+}
+
+/* Кнопки */
+.btn {
+  padding: 12px 28px;
+  border-radius: 8px;
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-primary { background: var(--primary); color: white; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-success { background: var(--green); color: white; }
+
+/* Обратная связь */
+.feedback {
+  padding: 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  display: none;
+  text-align: center;
+  font-size: 16px;
+}
+
+.feedback.success { display: block; background: var(--green-bg); color: #065f46; }
+.feedback.error { display: block; background: var(--red-bg); color: #991b1b; }
+
+/* Схемы */
+.svg-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+  background: #f8fafc;
+  border: 2px dashed #cbd5e1;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.svg-container svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Интерактивные элементы */
+.interactive-area {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Сетка кнопок-вариантов */
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.choice-btn {
+  padding: 16px;
+  background: #f8fafc;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 500;
+  font-family: inherit;
+}
+
+.choice-btn:hover { border-color: var(--primary); background: #eff6ff; }
+.choice-btn.selected { border-color: var(--primary); background: #eff6ff; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2); }
+.choice-btn.ok { border-color: var(--green); background: var(--green-bg); color: #065f46; font-weight: bold; }
+.choice-btn.wrong { border-color: var(--red); background: var(--red-bg); color: #991b1b; font-weight: bold; }
+
+/* Сортировка блоков (перетаскивание кликами) */
+.sort-container {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.sort-column {
+  flex: 1;
+  min-width: 250px;
+  background: #f8fafc;
+  border: 2px dashed #cbd5e1;
+  border-radius: 12px;
+  padding: 16px;
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sort-column-header {
+  font-weight: bold;
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 8px;
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+.sort-item {
+  background: white;
+  border: 2px solid var(--border);
+  padding: 12px;
+  border-radius: 8px;
+  font-family: monospace;
+  font-size: 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.15s;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.sort-item:hover {
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.sort-item.in-target {
+  border-color: var(--primary);
+  background: #eff6ff;
+}
+
+.sort-item.ok {
+  border-color: var(--green);
+  background: var(--green-bg);
+  pointer-events: none;
+}
+
+.sort-item.wrong {
+  border-color: var(--red);
+  background: var(--red-bg);
+}
+
+/* Текстовый ввод */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.input-group input {
+  width: 200px;
+  padding: 12px;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  font-size: 18px;
+  text-align: center;
+  outline: none;
+  font-family: monospace;
+}
+
+.input-group input:focus { border-color: var(--primary); }
+
+/* Финал */
+.finish { text-align: center; }
+.finish-emoji { font-size: 64px; margin-bottom: 16px; }
+
+/* Блок с кодом алгоритма */
+.code-block {
+  background: #1e293b;
+  color: #e2e8f0;
+  padding: 16px;
+  border-radius: 8px;
+  font-family: monospace;
+  font-size: 16px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  margin-bottom: 16px;
+}
+
+/* Таблица для заданий с 7 числами (выпадающие списки) */
+.task-table {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.task-table th, .task-table td {
+  padding: 12px 16px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  font-size: 16px;
+}
+
+.task-table th {
+  background: #f8fafc;
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+.task-table tr:last-child td {
+  border-bottom: none;
+}
+
+.task-table select {
+  width: 100%;
+  max-width: 200px;
+  padding: 8px 12px;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  font-size: 16px;
+  font-family: monospace;
+  background-color: white;
+  cursor: pointer;
+  outline: none;
+  appearance: auto; /* Для стандартной стрелочки браузера */
+}
+
+.task-table select:focus {
+  border-color: var(--primary);
+}
+
+.task-table select.ok {
+  border-color: var(--green);
+  background-color: var(--green-bg);
+  color: #065f46;
+  font-weight: bold;
+}
+
+.task-table select.wrong {
+  border-color: var(--red);
+  background-color: var(--red-bg);
+  color: #991b1b;
+  font-weight: bold;
+}
+
+/* Визуальные блоки для сборки схем */
+.flowchart-block {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  display: flex;
+  justify-content: center;
+  cursor: grab;
+}
+
+.flowchart-block:active {
+  cursor: grabbing;
+}
+
+.flowchart-block:hover svg rect,
+.flowchart-block:hover svg polygon {
+  fill: #eff6ff;
+}
+
+.flowchart-arrow {
+  text-align: center;
+  font-size: 24px;
+  color: var(--muted);
+  margin: -4px 0;
+  user-select: none;
+}
+
+/* Drag and Drop для сборки блок-схем */
+.dnd-container {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.dnd-palette {
+  flex: 1;
+  min-width: 200px;
+  background: #f8fafc;
+  border: 2px dashed #cbd5e1;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dnd-canvas {
+  flex: 1.5;
+  min-width: 300px;
+  background: white;
+  border: 2px dashed #cbd5e1;
+  border-radius: 12px;
+  padding: 20px;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: background 0.2s;
+}
+
+.dnd-canvas.drag-over {
+  background: #eff6ff;
+  border-color: var(--primary);
+}
+
+.dnd-block {
+  cursor: grab;
+  user-select: none;
+  transition: transform 0.1s;
+}
+
+.dnd-block:active {
+  cursor: grabbing;
+  transform: scale(0.95);
+}
+
+.dnd-arrow {
+  font-size: 24px;
+  color: var(--muted);
+  margin: 4px 0;
+  user-select: none;
+}
+
+.dnd-placeholder {
+  color: #94a3b8;
+  font-style: italic;
+  text-align: center;
+  margin-top: 100px;
+  font-size: 16px;
+}
+
+/* Drag and Drop конструктор блок-схем */
+.dnd-container {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.dnd-palette {
+  flex: 1;
+  min-width: 200px;
+  background: #f8fafc;
+  border: 2px dashed #cbd5e1;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dnd-block {
+  cursor: grab;
+  user-select: none;
+  transition: transform 0.1s;
+  display: flex;
+  justify-content: center;
+}
+
+.dnd-block:active {
+  cursor: grabbing;
+  transform: scale(0.95);
+}
+
+/* Холст для сборки схемы */
+.flowchart-builder {
+  flex: 1.5;
+  min-width: 300px;
+  background: white;
+  border: 2px dashed #cbd5e1;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 400px;
+}
+
+.flowchart-slot {
+  width: 140px;
+  height: 46px;
+  border: 2px dashed #94a3b8;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f8fafc;
+  transition: all 0.2s;
+  font-size: 14px;
+  color: #94a3b8;
+}
+
+.flowchart-slot.drag-over {
+  border-color: var(--primary);
+  background: #eff6ff;
+  transform: scale(1.05);
+}
+
+.flowchart-slot.filled {
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.branching-row {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin: 10px 0;
+  position: relative;
+}
+
+.branch-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 45%;
+}
+
+.arrow-down {
+  font-size: 20px;
+  color: var(--muted);
+  margin: 4px 0;
+  font-weight: bold;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 12px;
+}
+
+.arrow-down span {
+  font-size: 18px;
+  line-height: 1;
+}
