@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тренажёр: Циклы (Предусловие и Постусловие)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-content">
+    <div class="logo">🔄 Алгоритмы: Циклы</div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="quiz-header">
+    <div class="progress-info">
+      <span id="taskProgressText">Задание 1 из 29</span>
+      <span id="scoreText">Баллов: 0</span>
+    </div>
+    <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+  </div>
+
+  <div class="task-card">
+    <h2 class="task-instruction" id="instruction"></h2>
+    
+    <div id="svgContainer" class="svg-container" hidden></div>
+    
+    <div id="interactiveArea" class="interactive-area"></div>
+
+    <div id="feedback" class="feedback"></div>
+
+    <div class="task-actions">
+      <button id="checkBtn" class="btn btn-primary" onclick="checkAnswer()">Проверить</button>
+      <button id="nextBtn" class="btn btn-success" onclick="nextTask()" hidden>Далее →</button>
+    </div>
+  </div>
+  
+  <div id="resultScreen" class="task-card finish" hidden>
+    <div class="finish-emoji">🏆</div>
+    <h2>Тренажёр пройден!</h2>
+    <p id="resultText"></p>
+    <button class="btn btn-primary" onclick="location.reload()">Пройти заново</button>
+  </div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
