@@ -159,6 +159,13 @@ const GRADES = [
         desc: 'Алгоритмические конструкции следования и ветвления. Составление блок-схем.',
         emoji: '🧩',
         path: '8grade/third/sequence_branching/index.html'
+      },
+      {
+        quarter: 'III четверть',
+        title: 'Цикл с предусловием и постусловием.',
+        desc: 'Алгоритмические конструкции циклов. Составление блок-схем.',
+        emoji: '🔄',
+        path: '8grade/third/cycle/index.html'
       }
     ]
   },
