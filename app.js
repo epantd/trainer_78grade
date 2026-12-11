@@ -166,6 +166,14 @@ const GRADES = [
         desc: 'Алгоритмические конструкции циклов. Составление блок-схем.',
         emoji: '🔄',
         path: '8grade/third/cycle/index.html'
+      },
+      {
+        quarter: 'III четверть',
+        title: 'Исполнитель "робот",
+        desc: 'Использование исполнителя "Робот" в среде разработки "КУМИР".',
+        emoji: '🤖',
+        path: '8grade/third/kumir/index.html',
+        tasks: { vpr8: [12], oge: [15] }
       }
     ]
   },
