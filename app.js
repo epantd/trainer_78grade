@@ -169,7 +169,7 @@ const GRADES = [
       },
       {
         quarter: 'III четверть',
-        title: 'Исполнитель "робот",
+        title: 'Исполнитель "робот"',
         desc: 'Использование исполнителя "Робот" в среде разработки "КУМИР".',
         emoji: '🤖',
         path: '8grade/third/kumir/index.html',
