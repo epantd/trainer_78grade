@@ -181,7 +181,8 @@ const GRADES = [
         title: 'Следование и ветвление',
         desc: 'Алгоритмические конструкции следования и ветвления. Составление блок-схем.',
         emoji: '🧩',
-        path: '8grade/third/sequence_branching/index.html'
+        path: '8grade/third/sequence_branching/index.html',
+        tasks: { vpr8: [9], oge: [6] }
       },
       {
         quarter: 'III четверть',
