@@ -285,6 +285,13 @@ const GRADES = [
         desc: 'Хранение и передача текстовых документов, звуковых файлов и изображений.',
         emoji: 'ℹ️',
         path: 'st_grade/infomation/index.html'
+      },
+      {
+        quarter: 'II четверть',
+        title: 'Обработка и хранение информации',
+        desc: 'Хранение и передача текстовых документов, звуковых файлов и изображений.',
+        emoji: 'ℹ️',
+        path: 'st_grade/executor_mt/index.html'
       }
     ]
   }
