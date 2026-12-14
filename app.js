@@ -198,6 +198,14 @@ const GRADES = [
         emoji: '🤖',
         path: '8grade/third/kumir/index.html',
         tasks: { vpr8: [12], oge: [15] }
+      },
+      {
+        quarter: 'III четверть',
+        title: 'Исполнители "Альфа", "Гамма", "Омега"',
+        desc: 'Арифмитические действия путем выполнения команд различных исполнителей.',
+        emoji: '🤖',
+        path: '8grade/third/kumir/index.html',
+        tasks: { vpr8: [7], oge: [5] }
       }
     ]
   },
