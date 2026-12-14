@@ -242,7 +242,7 @@ const GRADES = [
         desc: 'Использование поисковых систем в операционной системе Astra Linux и текстовых редакторах.',
         emoji: '🕵️',
         path: '9grade/file_search/index.html',
-        tasks: { oge: [11] }
+        tasks: { vpr7: [13], oge: [11] }
       }
     ]
   },
