@@ -120,7 +120,8 @@ const GRADES = [
         title: 'Объем информации.',
         desc: 'Счет различных единиц измерения, определение объема информации и вместимости хранителей информации.',
         emoji: '💾',
-        path: '7grade/third/data_amount/index.html'
+        path: '7grade/third/data_amount/index.html',
+        tasks: { vpr7: [7]}
       }
     ]
   },
