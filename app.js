@@ -96,7 +96,7 @@ const GRADES = [
         quarter: 'II четверть',
         title: 'Расширения файлов',
         desc: 'Типы файлов, категории расширений и соответствия.',
-        emoji: '📁',
+        emoji: '📃',
         path: '7grade/second/file_ext/index.html',
         tasks: { vpr7: [3] }
       },
@@ -104,9 +104,16 @@ const GRADES = [
         quarter: 'II четверть',
         title: 'Адрес файла в сети Интернет',
         desc: 'Составляющие полного адреса файла и его правильное написание.',
-        emoji: '📁',
+        emoji: '🌐',
         path: '7grade/second/file_adress/index.html',
         tasks: { vpr7: [4], oge: [7] }
+      },
+      {
+        quarter: 'III четверть',
+        title: 'Единицы измерения информации.',
+        desc: 'Единицы измерения информации, перевод из одних единиц измерения в другие, счет различных единиц измерения.',
+        emoji: 'ℹ️',
+        path: '7grade/third/measure_units/index.html'
       }
     ]
   },
