@@ -1,0 +1,97 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --primary: #3b82f6;
+  --primary-dark: #2563eb;
+  --green: #10b981;
+  --green-bg: #d1fae5;
+  --red: #ef4444;
+  --red-bg: #fee2e2;
+  --amber: #f59e0b;
+  --border: #e2e8f0;
+  --radius: 12px;
+  --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+
+[hidden] { display: none !important; }
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  padding-bottom: 40px;
+}
+
+.app-header { background: var(--surface); box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 16px 20px; text-align: center; }
+.logo { font-weight: 700; font-size: 20px; color: var(--primary-dark); }
+
+.container { max-width: 900px; margin: 0 auto; padding: 30px 20px; }
+.quiz-header { margin-bottom: 20px; }
+.progress-info { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
+.progress-bar { height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--primary); transition: width 0.3s; width: 0; }
+
+.task-card { background: var(--surface); border-radius: var(--radius); padding: 30px; box-shadow: var(--shadow); margin-bottom: 20px; }
+.task-instruction { font-size: 18px; margin-bottom: 20px; font-weight: 600; line-height: 1.4; white-space: pre-line; }
+.task-actions { display: flex; align-items: center; justify-content: center; gap: 12px; border-top: 1px solid var(--border); padding-top: 24px; margin-top: 24px; }
+
+.btn { padding: 12px 28px; border-radius: 8px; border: none; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+.btn-primary { background: var(--primary); color: white; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-success { background: var(--green); color: white; }
+.btn-warning { background: var(--amber); color: white; }
+.btn-warning:hover { background: #d97706; }
+
+.explanation-box {
+  background: #fefce8; border: 1px solid #fde047; border-left: 5px solid var(--amber);
+  padding: 16px; border-radius: 8px; margin-bottom: 16px; font-size: 15px; color: #78350f;
+}
+.explanation-box b { color: #92400e; }
+
+.feedback { padding: 16px; border-radius: 8px; font-weight: 600; margin-bottom: 20px; display: none; text-align: center; font-size: 16px; }
+.feedback.success { display: block; background: var(--green-bg); color: #065f46; }
+.feedback.error { display: block; background: var(--red-bg); color: #991b1b; }
+
+.interactive-area { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+
+/* Шаги */
+.step-box {
+  background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid var(--primary);
+  border-radius: 10px; padding: 14px 16px; margin: 8px 0; width: 100%; max-width: 600px;
+}
+.step-box.final-step { border-left-color: var(--green); background: #f0fdf4; }
+.step-box h4 { margin: 0 0 10px; font-size: 14px; color: var(--primary-dark); }
+.step-box.final-step h4 { color: #065f46; }
+
+.xy-inputs {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: monospace;
+  font-size: 18px;
+  font-weight: bold;
+}
+.xy-inputs .axis-label {
+  color: var(--muted);
+  font-size: 16px;
+}
+.xy-inputs input {
+  width: 90px;
+  padding: 8px;
+  font-family: monospace;
+  font-size: 18px;
+  font-weight: bold;
+  border: 2px solid #cbd5e1;
+  border-radius: 6px;
+  text-align: center;
+  outline: none;
+  background: #fff;
+}
+.xy-inputs input:focus { border-color: var(--primary); }
+.xy-inputs input.ok { border-color: var(--green); background: var(--green-bg); color: #065f46; }
+.xy-inputs input.wrong { border-color: var(--red); background: var(--red-bg); color: #991b1b; }
