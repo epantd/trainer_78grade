@@ -206,6 +206,14 @@ const GRADES = [
         emoji: '🔢',
         path: '8grade/third/kumir/index.html',
         tasks: { vpr8: [7], oge: [5] }
+      },
+      {
+        quarter: 'III четверть',
+        title: 'Исполнители "Чертежник"',
+        desc: 'Вычисление перемещений на декартовой системе координат путем арифмитический действий.',
+        emoji: '✏️',
+        path: '8grade/third/draftsman/index.html',
+        tasks: { vpr8: [8] }
       }
     ]
   },
