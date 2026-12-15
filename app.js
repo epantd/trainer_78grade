@@ -203,7 +203,7 @@ const GRADES = [
         quarter: 'III четверть',
         title: 'Исполнители "Альфа", "Гамма", "Омега"',
         desc: 'Арифмитические действия путем выполнения команд различных исполнителей.',
-        emoji: '🤖',
+        emoji: '🔢',
         path: '8grade/third/kumir/index.html',
         tasks: { vpr8: [7], oge: [5] }
       }
