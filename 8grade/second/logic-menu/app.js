@@ -222,13 +222,104 @@ function buildTableFormulaModule() {
 function buildFindTargetModule() {
   const tasks = [];
 
-  // table_target: 2 круга
+  // ============================================================
+  // СТАДИЯ 1 (4 задания): только подписать известные строки таблицы
+  // ============================================================
+
+  // 1. 2 круга, искомое A&B (показывается для контекста)
   {
     const l = pickN(WORDS, 2);
-    const p = parts2(randInt(200, 400), randInt(80, 150), randInt(200, 400));
+    const a = randInt(200, 400), b = randInt(80, 150), c = randInt(200, 400);
+    const p = parts2(a, b, c);
     tasks.push({
       type: 'table_target',
-      instruction: 'Подпишите известные строки и подпишите искомое (без числа).',
+      stage1: true,
+      instruction: 'Подпишите каждую строку таблицы буквенным выражением. Искомое пока не подписываем — этому научимся в следующих заданиях.',
+      svg: getSVG2(l, 'letters'),
+      knownRows: [
+        { q: `${l[0]}`, count: p.A, correct: 'a+b' },
+        { q: `${l[1]}`, count: p.B, correct: 'b+c' },
+        { q: `${l[0]} | ${l[1]}`, count: p.U, correct: 'a+b+c' }
+      ],
+      targetQuery: `${l[0]} & ${l[1]}`,
+      explain: 'A = a+b, B = b+c, A|B = a+b+c.'
+    });
+  }
+
+  // 2. 2 круга, искомое A|B
+  {
+    const l = pickN(WORDS, 2);
+    const a = randInt(200, 400), b = randInt(80, 150), c = randInt(200, 400);
+    const p = parts2(a, b, c);
+    tasks.push({
+      type: 'table_target',
+      stage1: true,
+      instruction: 'Подпишите каждую строку таблицы буквенным выражением.',
+      svg: getSVG2(l, 'letters'),
+      knownRows: [
+        { q: `${l[0]}`, count: p.A, correct: 'a+b' },
+        { q: `${l[1]}`, count: p.B, correct: 'b+c' },
+        { q: `${l[0]} & ${l[1]}`, count: p.b, correct: 'b' }
+      ],
+      targetQuery: `${l[0]} | ${l[1]}`,
+      explain: 'A = a+b, B = b+c, A&B = b.'
+    });
+  }
+
+  // 3. 3 круга, искомое A&B&C
+  {
+    const l = pickN(WORDS, 3);
+    const p = parts3({ a: randInt(100, 200), b: randInt(50, 100), c: randInt(50, 100), d: randInt(20, 50), e: randInt(50, 100), f: randInt(100, 200), g: randInt(100, 200) });
+    tasks.push({
+      type: 'table_target',
+      stage1: true,
+      instruction: 'Подпишите каждую строку таблицы буквенным выражением.',
+      svg: getSVG3(l, 'letters'),
+      knownRows: [
+        { q: `${l[0]}`, count: p.A, correct: 'a+b+c+d' },
+        { q: `${l[1]}`, count: p.B, correct: 'b+d+e+f' },
+        { q: `${l[2]}`, count: p.C, correct: 'c+d+e+g' },
+        { q: `${l[0]} | ${l[1]} | ${l[2]}`, count: p.U, correct: 'a+b+c+d+e+f+g' }
+      ],
+      targetQuery: `${l[0]} & ${l[1]} & ${l[2]}`,
+      explain: 'A = a+b+c+d, B = b+d+e+f, C = c+d+e+g, A|B|C = a+b+c+d+e+f+g.'
+    });
+  }
+
+  // 4. 3 круга, искомое A|B|C
+  {
+    const l = pickN(WORDS, 3);
+    const p = parts3({ a: randInt(100, 200), b: randInt(50, 100), c: randInt(50, 100), d: randInt(20, 50), e: randInt(50, 100), f: randInt(100, 200), g: randInt(100, 200) });
+    tasks.push({
+      type: 'table_target',
+      stage1: true,
+      instruction: 'Подпишите каждую строку таблицы буквенным выражением.',
+      svg: getSVG3(l, 'letters'),
+      knownRows: [
+        { q: `${l[0]}`, count: p.A, correct: 'a+b+c+d' },
+        { q: `${l[1]}`, count: p.B, correct: 'b+d+e+f' },
+        { q: `${l[2]}`, count: p.C, correct: 'c+d+e+g' },
+        { q: `${l[0]} & ${l[1]}`, count: p.AB, correct: 'b+d' },
+        { q: `${l[0]} & ${l[2]}`, count: p.AC, correct: 'c+d' },
+        { q: `${l[1]} & ${l[2]}`, count: p.BC, correct: 'e+d' }
+      ],
+      targetQuery: `${l[0]} | ${l[1]} | ${l[2]}`,
+      explain: 'Все строки подписаны. В следующем задании будем учиться находить искомое.'
+    });
+  }
+
+  // ============================================================
+  // СТАДИЯ 2 (5 заданий): подписать строки + подписать формулу
+  // ============================================================
+
+  // 5. 2 круга, A&B
+  {
+    const l = pickN(WORDS, 2);
+    const a = randInt(200, 400), b = randInt(80, 150), c = randInt(200, 400);
+    const p = parts2(a, b, c);
+    tasks.push({
+      type: 'table_target',
+      instruction: 'Подпишите известные строки таблицы и подпишите формулу для искомого (без числа).',
       svg: getSVG2(l, 'letters'),
       knownRows: [
         { q: `${l[0]}`, count: p.A, correct: 'a+b' },
@@ -241,17 +332,56 @@ function buildFindTargetModule() {
     });
   }
 
-  // table_target: 3 круга
+  // 6. 2 круга, A&-B
+  {
+    const l = pickN(WORDS, 2);
+    const a = randInt(200, 400), b = randInt(80, 150);
+    tasks.push({
+      type: 'table_target',
+      instruction: 'Подпишите известные строки таблицы и подпишите формулу для искомого (без числа).',
+      svg: getSVG2(l, 'letters'),
+      knownRows: [
+        { q: `${l[0]}`, count: a + b, correct: 'a+b' },
+        { q: `${l[0]} & ${l[1]}`, count: b, correct: 'b' }
+      ],
+      targetQuery: `${l[0]} & -${l[1]}`,
+      targetCorrect: 'a',
+      explain: 'A&-B = a.'
+    });
+  }
+
+  // 7. 2 круга, A|B
+  {
+    const l = pickN(WORDS, 2);
+    const a = randInt(200, 400), b = randInt(80, 150), c = randInt(200, 400);
+    const p = parts2(a, b, c);
+    tasks.push({
+      type: 'table_target',
+      instruction: 'Подпишите известные строки таблицы и подпишите формулу для искомого (без числа).',
+      svg: getSVG2(l, 'letters'),
+      knownRows: [
+        { q: `${l[0]}`, count: p.A, correct: 'a+b' },
+        { q: `${l[1]}`, count: p.B, correct: 'b+c' },
+        { q: `${l[0]} & ${l[1]}`, count: p.b, correct: 'b' }
+      ],
+      targetQuery: `${l[0]} | ${l[1]}`,
+      targetCorrect: 'a+b+c',
+      explain: 'A|B = a+b+c.'
+    });
+  }
+
+  // 8. 3 круга, A&B&C
   {
     const l = pickN(WORDS, 3);
     const p = parts3({ a: randInt(100, 200), b: randInt(50, 100), c: randInt(50, 100), d: randInt(20, 50), e: randInt(50, 100), f: randInt(100, 200), g: randInt(100, 200) });
     tasks.push({
       type: 'table_target',
-      instruction: 'Подпишите известные строки и подпишите искомое.',
+      instruction: 'Подпишите известные строки таблицы и подпишите формулу для искомого (без числа).',
       svg: getSVG3(l, 'letters'),
       knownRows: [
         { q: `${l[0]}`, count: p.A, correct: 'a+b+c+d' },
         { q: `${l[1]}`, count: p.B, correct: 'b+d+e+f' },
+        { q: `${l[2]}`, count: p.C, correct: 'c+d+e+g' },
         { q: `${l[0]} & ${l[1]}`, count: p.AB, correct: 'b+d' },
         { q: `${l[0]} | ${l[1]} | ${l[2]}`, count: p.U, correct: 'a+b+c+d+e+f+g' }
       ],
@@ -261,14 +391,39 @@ function buildFindTargetModule() {
     });
   }
 
-  // table_solve: 2 круга × 2
-  for (let i = 0; i < 2; i++) {
+  // 9. 3 круга, A&B
+  {
+    const l = pickN(WORDS, 3);
+    const p = parts3({ a: randInt(100, 200), b: randInt(50, 100), c: randInt(50, 100), d: randInt(20, 50), e: randInt(50, 100), f: randInt(100, 200), g: randInt(100, 200) });
+    tasks.push({
+      type: 'table_target',
+      instruction: 'Подпишите известные строки таблицы и подпишите формулу для искомого (без числа).',
+      svg: getSVG3(l, 'letters'),
+      knownRows: [
+        { q: `${l[0]}`, count: p.A, correct: 'a+b+c+d' },
+        { q: `${l[1]}`, count: p.B, correct: 'b+d+e+f' },
+        { q: `${l[0]} | ${l[1]} | ${l[2]}`, count: p.U, correct: 'a+b+c+d+e+f+g' },
+        { q: `${l[0]} & ${l[2]}`, count: p.AC, correct: 'c+d' },
+        { q: `${l[1]} & ${l[2]}`, count: p.BC, correct: 'e+d' }
+      ],
+      targetQuery: `${l[0]} & ${l[1]}`,
+      targetCorrect: 'b+d',
+      explain: 'A&B = b+d.'
+    });
+  }
+
+  // ============================================================
+  // СТАДИЯ 3 (5 заданий): подписать + подписать формулу + вычислить
+  // ============================================================
+
+  // 10. 2 круга, A&B
+  {
     const l = pickN(WORDS, 2);
     const a = randInt(200, 400), b = randInt(80, 150), c = randInt(200, 400);
     const p = parts2(a, b, c);
     tasks.push({
       type: 'table_solve',
-      instruction: 'Подпишите известные строки, подпишите искомое и вычислите число.',
+      instruction: 'Подпишите строки таблицы, подпишите формулу для искомого и вычислите число.',
       svg: getSVG2(l, 'letters'),
       knownRows: [
         { q: `${l[0]}`, count: p.A, correct: 'a+b' },
@@ -282,20 +437,86 @@ function buildFindTargetModule() {
     });
   }
 
-  // table_solve: 3 круга × 2
-  for (let i = 0; i < 2; i++) {
+  // 11. 2 круга, A&-B
+  {
+    const l = pickN(WORDS, 2);
+    const a = randInt(200, 400), b = randInt(80, 150);
+    tasks.push({
+      type: 'table_solve',
+      instruction: 'Подпишите строки таблицы, подпишите формулу для искомого и вычислите число.',
+      svg: getSVG2(l, 'letters'),
+      knownRows: [
+        { q: `${l[0]}`, count: a + b, correct: 'a+b' },
+        { q: `${l[0]} & ${l[1]}`, count: b, correct: 'b' }
+      ],
+      targetQuery: `${l[0]} & -${l[1]}`,
+      targetCorrect: 'a',
+      targetAnswer: a,
+      explain: `A&-B = a = ${a + b} − ${b} = ${a}.`
+    });
+  }
+
+  // 12. 2 круга, A|B
+  {
+    const l = pickN(WORDS, 2);
+    const a = randInt(200, 400), b = randInt(80, 150), c = randInt(200, 400);
+    const p = parts2(a, b, c);
+    tasks.push({
+      type: 'table_solve',
+      instruction: 'Подпишите строки таблицы, подпишите формулу для искомого и вычислите число.',
+      svg: getSVG2(l, 'letters'),
+      knownRows: [
+        { q: `${l[0]}`, count: p.A, correct: 'a+b' },
+        { q: `${l[1]}`, count: p.B, correct: 'b+c' },
+        { q: `${l[0]} & ${l[1]}`, count: p.b, correct: 'b' }
+      ],
+      targetQuery: `${l[0]} | ${l[1]}`,
+      targetCorrect: 'a+b+c',
+      targetAnswer: p.U,
+      explain: `A|B = a+b+c = ${p.A} + ${p.B} − ${p.b} = ${p.U}.`
+    });
+  }
+
+  // 13. 3 круга, A&B&C (7 строк — достаточно для вычисления d)
+  {
     const l = pickN(WORDS, 3);
     const p = parts3({ a: randInt(100, 200), b: randInt(50, 100), c: randInt(50, 100), d: randInt(20, 50), e: randInt(50, 100), f: randInt(100, 200), g: randInt(100, 200) });
     tasks.push({
       type: 'table_solve',
-      instruction: 'Подпишите известные строки, подпишите искомое и вычислите.',
+      instruction: 'Подпишите строки таблицы, подпишите формулу для искомого и вычислите число.',
       svg: getSVG3(l, 'letters'),
       knownRows: [
+        { q: `${l[0]} | ${l[1]} | ${l[2]}`, count: p.U, correct: 'a+b+c+d+e+f+g' },
         { q: `${l[0]}`, count: p.A, correct: 'a+b+c+d' },
         { q: `${l[1]}`, count: p.B, correct: 'b+d+e+f' },
         { q: `${l[2]}`, count: p.C, correct: 'c+d+e+g' },
         { q: `${l[0]} & ${l[1]}`, count: p.AB, correct: 'b+d' },
-        { q: `${l[0]} | ${l[1]} | ${l[2]}`, count: p.U, correct: 'a+b+c+d+e+f+g' }
+        { q: `${l[1]} & ${l[2]}`, count: p.BC, correct: 'e+d' },
+        { q: `${l[0]} & ${l[2]}`, count: p.AC, correct: 'c+d' }
+      ],
+      targetQuery: `${l[0]} & ${l[1]} & ${l[2]}`,
+      targetCorrect: 'd',
+      targetAnswer: p.ABC,
+      explain: `A&B&C = d = ${p.U} − ${p.A} − ${p.B} − ${p.C} + ${p.AB} + ${p.BC} + ${p.AC} = ${p.ABC}.`
+    });
+  }
+
+  // 14. 3 круга, A&B&C (другие числа)
+  {
+    const l = pickN(WORDS, 3);
+    const p = parts3({ a: randInt(100, 200), b: randInt(50, 100), c: randInt(50, 100), d: randInt(20, 50), e: randInt(50, 100), f: randInt(100, 200), g: randInt(100, 200) });
+    tasks.push({
+      type: 'table_solve',
+      instruction: 'Подпишите строки таблицы, подпишите формулу для искомого и вычислите число.',
+      svg: getSVG3(l, 'letters'),
+      knownRows: [
+        { q: `${l[0]} | ${l[1]} | ${l[2]}`, count: p.U, correct: 'a+b+c+d+e+f+g' },
+        { q: `${l[0]}`, count: p.A, correct: 'a+b+c+d' },
+        { q: `${l[1]}`, count: p.B, correct: 'b+d+e+f' },
+        { q: `${l[2]}`, count: p.C, correct: 'c+d+e+g' },
+        { q: `${l[0]} & ${l[1]}`, count: p.AB, correct: 'b+d' },
+        { q: `${l[1]} & ${l[2]}`, count: p.BC, correct: 'e+d' },
+        { q: `${l[0]} & ${l[2]}`, count: p.AC, correct: 'c+d' }
       ],
       targetQuery: `${l[0]} & ${l[1]} & ${l[2]}`,
       targetCorrect: 'd',
@@ -1005,11 +1226,19 @@ function renderTableTarget(q) {
   q.knownRows.forEach((row, i) => {
     html += `<tr><td>${escapeHtml(row.q)}</td><td class="center">${row.count}</td><td class="center"><input type="text" data-idx="${i}" placeholder="a+b"></td></tr>`;
   });
-  html += `<tr style="background:#fef3c7"><td><b>Искомое:</b> ${escapeHtml(q.targetQuery)}</td><td class="center"><i>?</i></td><td class="center"><input type="text" data-target placeholder="a+b"></td></tr>`;
+
+  if (q.stage1) {
+    html += `<tr style="background:#f8fafc"><td><b>Искомое:</b> ${escapeHtml(q.targetQuery)}</td><td class="center"><i>?</i></td><td class="center"><i>найдём в следующих заданиях</i></td></tr>`;
+  } else {
+    html += `<tr style="background:#fef3c7"><td><b>Искомое:</b> ${escapeHtml(q.targetQuery)}</td><td class="center"><i>?</i></td><td class="center"><input type="text" data-target placeholder="a+b"></td></tr>`;
+  }
+
   table.innerHTML = html;
   el.taskBody.appendChild(table);
   table.querySelectorAll('input[data-idx]').forEach(inp => state.selection.knownExprs.push(inp));
-  state.selection.targetExpr = table.querySelector('[data-target]');
+  if (!q.stage1) {
+    state.selection.targetExpr = table.querySelector('[data-target]');
+  }
   setTimeout(() => state.selection.knownExprs[0]?.focus(), 100);
 }
 
@@ -1164,12 +1393,14 @@ function checkAnswer() {
         inp.classList.add(ok ? 'ok' : 'wrong');
         if (!ok) { allOk = false; inp.value = q.knownRows[i].correct; }
       }
-      const tVal = state.selection.targetExpr.value.trim();
-      if (!tVal) allFilled = false;
-      else {
-        const ok = normFormula(tVal) === normFormula(q.targetCorrect);
-        state.selection.targetExpr.classList.add(ok ? 'ok' : 'wrong');
-        if (!ok) { allOk = false; state.selection.targetExpr.value = q.targetCorrect; }
+      if (!q.stage1) {
+        const tVal = state.selection.targetExpr.value.trim();
+        if (!tVal) allFilled = false;
+        else {
+          const ok = normFormula(tVal) === normFormula(q.targetCorrect);
+          state.selection.targetExpr.classList.add(ok ? 'ok' : 'wrong');
+          if (!ok) { allOk = false; state.selection.targetExpr.value = q.targetCorrect; }
+        }
       }
     }
     else if (q.type === 'table_solve') {
